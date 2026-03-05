@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Important Question</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial, sans-serif;
+    background:#ffe6f0;
+    margin-top:120px;
+}
+
+h1{
+    font-size:40px;
+}
+
+button{
+    font-size:22px;
+    padding:12px 28px;
+    margin:10px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#4CAF50;
+    color:white;
+}
+
+#no{
+    background:#ff4d4d;
+    color:white;
+}
+
+.small{
+    font-size:14px;
+    padding:6px 12px;
+}
+
+.tiny{
+    font-size:10px;
+    padding:4px 8px;
+    position:absolute;
+    right:10px;
+    bottom:10px;
+}
+
+.big{
+    font-size:40px;
+    padding:20px 50px;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Will you be my girlfriend? ❤️</h1>
+
+<button id="yes" onclick="yes()">Yes</button>
+<button id="no" onclick="no()">No</button>
+
+<audio id="romanticMusic">
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let noCount = 0;
+
+function yes(){
+    document.body.innerHTML = "<h1>temchu alabubuuu ❤️</h1>";
+    document.getElementById("romanticMusic").play();
+}
+
+function no(){
+
+    noCount++;
+
+    if(noCount === 1){
+        document.getElementById("question").innerText = "lah aray koo isa pa nga";
+        document.getElementById("no").classList.add("small");
+    }
+
+    else if(noCount === 2){
+        document.getElementById("question").innerText = "ayaw talaga? Last na";
+        document.getElementById("no").classList.remove("small");
+        document.getElementById("no").classList.add("tiny");
+    }
+
+    else if(noCount === 3){
+        document.getElementById("question").innerText = "hays bahala ka dyan will you be my gf na kasi";
+        document.getElementById("no").style.display = "none";
+        document.getElementById("yes").classList.add("big");
+    }
+
+}
+
+</script>
+
+</body>
+</html>
